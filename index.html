@@ -1,5 +1,315 @@
-<!--
-  Foodle+ 2014 Replica
-  Author: Syed Faisal Abbas
-  Copyrights © 2026 Syed Faisal Abbas. All Rights Reserved.
--->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooggle Plus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-maroon: #6b0d1b;
+            --brand-red: #d90429;
+            --soft-cream: #faf5f6;
+            --card-bg: #ffffff;
+            --border-cg: #e8d7d9;
+            --text-cg: #2b1115;
+            --font-heading: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--soft-cream);
+            color: var(--text-cg);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation Header */
+        .cg-header {
+            background-color: var(--brand-maroon);
+            color: #ffffff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cg-logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cg-brand-title {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .cg-search-input {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: white;
+            width: 280px;
+        }
+
+        /* Right Header Login Block */
+        .cg-login-panel {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 14px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.2);
+            width: 280px;
+        }
+
+        .cg-login-panel h3 {
+            font-family: var(--font-heading);
+            font-size: 16px;
+            margin: 0 0 10px 0;
+        }
+
+        .cg-auth-field {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .cg-primary-btn {
+            background-color: var(--brand-red);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .cg-auth-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .cg-secondary-btn {
+            background-color: white;
+            color: var(--brand-maroon);
+            border: 1px solid var(--brand-maroon);
+            padding: 6px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Main Workspace */
+        .cg-workspace {
+            display: flex;
+            max-width: 1200px;
+            width: 100%;
+            margin: 20px auto;
+            flex: 1;
+            gap: 24px;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .cg-left-sidebar, .cg-right-sidebar {
+            flex: 1;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-cg);
+            height: fit-content;
+        }
+
+        .cg-center-feed {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Profile Section */
+        .cg-profile-box {
+            text-align: center;
+            border-bottom: 1px solid var(--border-cg);
+            padding-bottom: 16px;
+            margin-bottom: 16px;
+        }
+
+        .cg-profile-dp {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid var(--brand-maroon);
+            object-fit: cover;
+        }
+
+        .cg-nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .cg-nav-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Feed Post Construction */
+        .cg-post-composer, .cg-feed-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-cg);
+        }
+
+        .cg-compose-area {
+            width: 100%;
+            height: 70px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+        }
+
+        .cg-action-bar {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .cg-icon-btn {
+            background: none;
+            border: none;
+            color: var(--brand-maroon);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 5px;
+        }
+
+        .cg-icon-btn:hover {
+            background-color: #f7e6e9;
+        }
+
+        /* Footer */
+        .cg-footer {
+            background-color: var(--brand-maroon);
+            color: white;
+            text-align: center;
+            padding: 16px;
+            margin-top: auto;
+            font-size: 13px;
+        }
+
+        /* Mobile Viewport Adjustment */
+        @media (max-width: 868px) {
+            .cg-workspace { flex-direction: column; }
+            .cg-header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Block -->
+    <header class="cg-header">
+        <div class="cg-logo-wrapper">
+            <img src="logo.png" alt="Icon" style="width: 45px;">
+            <h1 class="cg-brand-title">Cooggle Plus</h1>
+        </div>
+
+        <input type="text" class="cg-search-input" placeholder="Search Cooggle Plus...">
+
+        <!-- Login / User Auth Box -->
+        <div class="cg-login-panel">
+            <h3>Account Access</h3>
+            <input type="text" class="cg-auth-field" placeholder="Email or Phone">
+            <input type="password" class="cg-auth-field" placeholder="Secret Key">
+            <button class="cg-primary-btn">Sign In</button>
+            <div class="cg-auth-options">
+                <button class="cg-secondary-btn">Google Auth</button>
+                <button class="cg-secondary-btn">Mobile OTP</button>
+                <button class="cg-secondary-btn">Email OTP</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content Workspace -->
+    <main class="cg-workspace">
+        
+        <!-- Left Panel: User Identity -->
+        <aside class="cg-left-sidebar">
+            <div class="cg-profile-box">
+                <img src="opening.png" class="cg-profile-dp" alt="Avatar">
+                <h3>User Profile</h3>
+                <button class="cg-secondary-btn" style="margin-top: 5px;">Change DP</button>
+            </div>
+            <ul class="cg-nav-list">
+                <li class="cg-nav-item">News Feed</li>
+                <li class="cg-nav-item">Direct Messages</li>
+                <li class="cg-nav-item">System Settings</li>
+            </ul>
+        </aside>
+
+        <!-- Center Panel: Social Stream -->
+        <section class="cg-center-feed">
+            <div class="cg-post-composer">
+                <textarea class="cg-compose-area" placeholder="Share your thoughts..."></textarea>
+                <button class="cg-primary-btn" style="width: auto;">Publish Post</button>
+            </div>
+
+            <div class="cg-feed-card">
+                <h4>Sample Contributor</h4>
+                <p>Welcome to the Cooggle ecosystem.</p>
+                <div class="cg-action-bar">
+                    <button class="cg-icon-btn">Thumbs Up</button>
+                    <button class="cg-icon-btn">Respond</button>
+                    <button class="cg-icon-btn">Connect</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: AI & Connections -->
+        <aside class="cg-right-sidebar">
+            <h3>Integrated Assistant</h3>
+            <div style="background: #fdf0f2; padding: 10px; border-radius: 6px; font-size: 12px; margin-bottom: 10px;">
+                OpenAI module active. Ask questions below.
+            </div>
+            <input type="text" class="cg-auth-field" placeholder="Prompt AI...">
+            <button class="cg-primary-btn" style="margin-bottom: 20px;">Execute</button>
+
+            <h3>Network Contacts</h3>
+            <ul class="cg-nav-list">
+                <li class="cg-nav-item">Associate 1</li>
+                <li class="cg-nav-item">Associate 2</li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="cg-footer">
+        <p>Radi Verification © 2026</p>
+        <p>Copyrights © 2026 Faisal Abbas</p>
+    </footer>
+
+</body>
+</html>
